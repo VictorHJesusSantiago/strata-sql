@@ -346,3 +346,185 @@
   - Scripts: `2` arquivos, `278` SLOC
   - Total: `618` arquivos próprios, `185155` SLOC
   - Suíte de testes (`dotnet test --no-build`): `775` passados, `0` falhas, `0` ignorados (`775` total)
+
+
+## Lote 32 (`B32` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `802/802` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `tests/Strata.Core.Tests/Migrations/Fixtures/SeedAndFixturesTests.cs` (`Assert.Empty(report.Violations)` em vez de `Assert.Equal(0, report.Violations.Count)` para eliminar `xUnit2013`, e `new ReferentialDatasetBuilder()` explícito nas linhas 94 e 102 para eliminar `CS8754`). Também foi executado `dotnet restore tests\Strata.Core.Tests\Strata.Core.Tests.csproj -p:NuGetAudit=false` pois `src/Strata.Cli/obj/project.assets.json` estava ausente e o feed privado externo causava `NU1900`.
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Migration Tooling, Schema Versioning, Snapshot Diff & Compatibility Checks)**:
+  - `Migrations/Archive`: `CrossVersionFormatAdapter.cs`, `DataDumpChunkSplitter.cs`, `PortableDdlEmitter.cs`, `RestoreDryRunValidator.cs`, `SchemaDependencyTopoSort.cs` + `ArchiveExportTests.cs`.
+  - `Migrations/Compare`: `BreakingChangeDetector.cs`, `CatalogSnapshotSerializer.cs`, `ColumnRenameHeuristic.cs`, `ConstraintCompatibilityAudit.cs`, `IndexDiffScriptGenerator.cs` + `SchemaCompareTests.cs`.
+  - `Migrations/Engine`: `ChecksumDriftDetector.cs`, `DryRunPlanSimulator.cs`, `MigrationScriptManifest.cs`, `UpDownMigrationPlanner.cs`, `VersionLockTableManager.cs` + `MigrationsTests.cs`.
+  - `Migrations/Fixtures`: `DeterministicDataSeeder.cs`, `FixtureIntegrityVerifier.cs`, `ReferentialDatasetBuilder.cs`, `SnapshotFixtureExporter.cs`, `ZipfianKeyDistribution.cs` + `SeedAndFixturesTests.cs`.
+- **Contagens exatas ao final do B32**:
+  - Produção: `527` arquivos, `165817` SLOC
+  - Testes: `113` arquivos, `24470` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `642` arquivos próprios, `190565` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `802` passados, `0` falhas, `0` ignorados (`802` total)
+
+
+
+## Lote 33 (`B33` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `828/828` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `src/Strata.Core/Observability/Tracing/ExecutionSpanRecorder.cs` (`internal sealed class MutableSpan` para eliminar `CS0051`), `src/Strata.Core/Observability/Tracing/OperatorTimingFlameCollector.cs` (`internal sealed class ActiveFrame` para eliminar `CS0051`), `src/Strata.Core/Observability/Tracing/TraceContextPropagator.cs` (`static bytes => RandomNumberGenerator.Fill(bytes)` para eliminar `CS0123`) e `tests/Strata.Core.Tests/Observability/SlowLog/SlowQueriesTests.cs` (`Assert.Single(buffer.GetByFingerprint("fp1"))` para eliminar `xUnit2013`).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Observability, OpenTelemetry-Lite Spans, Slow Query Log & System Views)**:
+  - `Observability/Metrics`: `AlertThresholdEvaluator.cs`, `CounterGaugeHistogramRegistry.cs`, `DiagnosticBundleManifest.cs`, `HealthReadinessProbe.cs`, `PrometheusTextExporter.cs` + `MetricsSinkTests.cs`.
+  - `Observability/SlowLog`: `ExecutionRegressionDetector.cs`, `PlanFlipAlertMonitor.cs`, `SlowLogMarkdownExporter.cs`, `SlowQueryRingBuffer.cs`, `TopNQueryAggregator.cs` + `SlowQueriesTests.cs`.
+  - `Observability/SysViews`: `SysBufferPoolViewProvider.cs`, `SysColumnsViewProvider.cs`, `SysIndexesViewProvider.cs`, `SysLocksViewProvider.cs`, `SysTablesViewProvider.cs` + `SystemViewsTests.cs`.
+  - `Observability/Tracing`: `ExecutionSpanRecorder.cs`, `FlameSummaryFormatter.cs`, `MemoryAllocSpanTracker.cs`, `OperatorTimingFlameCollector.cs`, `TraceContextPropagator.cs` + `QueryTracingTests.cs`.
+- **Contagens exatas ao final do B33**:
+  - Produção: `547` arquivos, `172161` SLOC
+  - Testes: `117` arquivos, `25253` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `666` arquivos próprios, `197692` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `828` passados, `0` falhas, `0` ignorados (`828` total)
+
+
+## Lote 34 (`B34` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `867/867` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `src/Strata.Cli/Formatting/ColumnWidthAutoFitter.cs` (adicionado `using System.Text;` para eliminar `CS0246` no tipo `Rune`), em `tests/Strata.Core.Tests/Cli/Formatting/CliFormattingTests.cs` (`Math.Max(3, widest.NaturalWidths[0])` para refletir `MinColumnWidth: 3`), em `src/Strata.Cli/Scripting/BatchSqlFileExecutor.cs` (comentários `--` e `/* ... */` não marcam mais `statementStartLine` antes do primeiro token SQL) e em `tests/Strata.Core.Tests/Security/Auth/AuthAndRolesTests.cs` (`token[^3]` em vez de `token[^1]` para evitar flake nos bits de padding do base64url).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — CLI UX, Interactive TUI Grid, Autocomplete, Localization & Script Runner)**:
+  - `Cli/Formatting`: `BoxDrawingUnicodeTable.cs`, `ColorAnsiPaletteHelper.cs`, `ColumnWidthAutoFitter.cs`, `MarkdownReportBuilder.cs`, `PagerViewportSlicer.cs` + `CliFormattingTests.cs`.
+  - `Cli/Input`: `CommandAliasResolver.cs`, `ContextualHelpCatalogPtBr.cs`, `KeyBindingDispatcher.cs`, `MultiLineSqlBuffer.cs`, `TabCompletionEngine.cs` + `CliInputTests.cs`.
+  - `Cli/Recovery`: `BackupVerificationCli.cs`, `CorruptPageQuarantineUi.cs`, `DiagnosticsZipManifestBuilder.cs`, `InteractiveRepairWizard.cs`, `WalInspectionFormatter.cs` + `CliRecoveryUiTests.cs`.
+  - `Cli/Scripting`: `AssertionDirectiveChecker.cs`, `BatchSqlFileExecutor.cs`, `OutputSnapshotComparator.cs`, `ParameterSubstitutionEngine.cs`, `TimingStopwatchRenderer.cs` + `CliScriptingTests.cs`.
+- **Contagens exatas ao final do B34**:
+  - Produção: `567` arquivos, `178144` SLOC
+  - Testes: `121` arquivos, `26100` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `690` arquivos próprios, `204522` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `867` passados, `0` falhas, `0` ignorados (`867` total)
+
+
+## Lote 35 (`B35` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `901/901` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correção aplicada em `src/Strata.Core/Verification/WalSuite/TornWriteWalHarness.cs` (`0x5Au` → `0x5A` na linha 114 para eliminar `CS0266`).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Deep Integration, Concurrency & Regression Suites Part 1)**:
+  - `Verification/IndexSuite`: `BTreeBulkChurnVerifier.cs`, `CompositeKeyOrderingProbe.cs`, `RangeBoundaryMatrixProbe.cs`, `SecondaryPrefixIntegrityProbe.cs`, `SkewedKeySplitDriver.cs` + `IndexIntegrationSuiteTests.cs`.
+  - `Verification/OptimizerSuite`: `ConstantFoldEquivalenceProbe.cs`, `CostAccuracyValidator.cs`, `HistogramSkewScenario.cs`, `JoinOrderPermutationChecker.cs`, `PlanDiffRegressionChecker.cs` + `OptimizerIntegrationSuiteTests.cs`.
+  - `Verification/StorageSuite`: `ChecksumTamperSimulator.cs`, `FreeSpaceChurnProbe.cs`, `OverflowChainStressRunner.cs`, `PageChurnScenarioDriver.cs`, `SlottedFragmentationHarness.cs` + `StorageIntegrationSuiteTests.cs`.
+  - `Verification/WalSuite`: `CheckpointReplayScenario.cs`, `CrashPointFaultInjector.cs`, `MultiTxInterleaveRunner.cs`, `SavepointNestingScenario.cs`, `TornWriteWalHarness.cs` + `WalIntegrationSuiteTests.cs`.
+- **Contagens exatas ao final do B35**:
+  - Produção: `587` arquivos, `182534` SLOC
+  - Testes: `125` arquivos, `26787` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `714` arquivos próprios, `209599` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `901` passados, `0` falhas, `0` ignorados (`901` total)
+
+
+## Lote 36 (`B36` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `933/933` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `tests/Strata.Core.Tests/Internals/Arenas/ArenaPoolsTests.cs` (alinhadas as asserções de `ChunkCount` após `scope.Dispose()` e `TrimExcess()` ao comportamento real de retenção de chunks até `TrimExcess()`, e adicionado `Assert.Equal(1, arena.TrimExcess())` após `arena.Restore(checkpoint)`) e em `tests/Strata.Core.Tests/Internals/Sorting/SortAcceleratorsTests.cs` (`Assert.Equal(4, TimSortRunMerger.CountNaturalRuns<int>(natural))`, pois `[1,2,3,4,5,9]`, `[8,7,6]`, `[10,12]` e `[11]` formam 4 runs naturais).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Query Engine Internals: Hash Tables, Bloom Bitsets, Arena Pools & Sort Keys)**:
+  - `Internals/Arenas`: `BumpPointerArena.cs`, `ByteSliceRingQueue.cs`, `PooledArrayRecycler.cs`, `StringInterningTable.cs`, `ZeroCopySpanReader.cs` + `ArenaPoolsTests.cs`.
+  - `Internals/Bitsets`: `BitRankSelectIndex.cs`, `CompressedEwahBitset.cs`, `FixedBitArrayAllocator.cs`, `PopCountWordBitset.cs`, `SimdMaskScanner.cs` + `BitsetOperationsTests.cs`.
+  - `Internals/HashTables`: `LinearProbingKeyMap.cs`, `Murmur3Hash64Mixer.cs`, `RobinHoodOpenHashTable.cs`, `SwissTableProbeLite.cs`, `WyHashFastDigest.cs` + `FastHashTablesTests.cs`.
+  - `Internals/Sorting`: `PartialQuickSelectPivot.cs`, `RadixSort64Engine.cs`, `TimSortRunMerger.cs`, `TopKBoundedPriorityHeap.cs`, `TournamentTreeKWayHeap.cs` + `SortAcceleratorsTests.cs`.
+- **Contagens exatas ao final do B36**:
+  - Produção: `607` arquivos, `187638` SLOC
+  - Testes: `129` arquivos, `27678` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `738` arquivos próprios, `215594` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `933` passados, `0` falhas, `0` ignorados (`933` total)
+
+
+## Lote 37 (`B37` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `965/965` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `src/Strata.Core/Sql/Rewriters/ViewExpansionRewriter.cs` (substituídos `.Select(...)` que capturavam o parâmetro `ref int maxDepth` por loops `foreach` em `ExpandSelect`, eliminando `CS1628`) e em `tests/Strata.Core.Tests/Sql/Binder/SemanticBinderTests.cs` (em `SubqueryCorrelationBinder_DetectsCorrelationRulesAndCycles`, validada a ordem topológica relativa `sq_leaf < sq_mid < sq_root` em vez de exigir `order[0] == "sq_leaf"` com outras subconsultas já presentes no grafo).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — SQL Grammar Extensions: Recursive Grammar Rules, Window Spec, JSON Functions & Views)**:
+  - `Sql/Binder`: `AggregateGroupingValidator.cs`, `ColumnAmbiguityChecker.cs`, `ScopeAliasResolver.cs`, `SubqueryCorrelationBinder.cs`, `TypeCompatibilityBinder.cs` + `SemanticBinderTests.cs`.
+  - `Sql/Ddl`: `AlterTableStmtParser.cs`, `CreateIndexStmtParser.cs`, `CreateTriggerStmtParser.cs`, `CreateViewStmtParser.cs`, `DropObjectStmtParser.cs` + `ParserDdlExtendedTests.cs`.
+  - `Sql/Grammar`: `BetweenInLikeParser.cs`, `CaseWhenAstBuilder.cs`, `CastTypeExprParser.cs`, `CteWithClauseParser.cs`, `WindowOverSpecParser.cs` + `ParserExpressionsTests.cs`.
+  - `Sql/Rewriters`: `DefaultConstraintInjector.cs`, `ImplicitCastRewriter.cs`, `OrderByAliasResolver.cs`, `StarWildcardExpander.cs`, `ViewExpansionRewriter.cs` + `AstRewritersTests.cs`.
+- **Contagens exatas ao final do B37**:
+  - Produção: `627` arquivos, `193717` SLOC
+  - Testes: `133` arquivos, `28456` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `762` arquivos próprios, `222451` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `965` passados, `0` falhas, `0` ignorados (`965` total)
+
+
+## Lote 38 (`B38` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `999/999` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `tests/Strata.Core.Tests/Transactions/Sync/ConcurrencyUtilsTests.cs` (executados `TryAcquireRead` e `TryAcquireWrite` em `Thread` separada com liberação do segundo lock de leitura antes da tentativa de escrita, respeitando `LockRecursionPolicy.NoRecursion` de `StripedLockTable` e evitando `xUnit1031`) e em `tests/Strata.Core.Tests/Transactions/Undo/UndoManagementTests.cs` (ajustado `TxId` do item do segmento `2` de `15` para `25` em `PurgeWorkerCoordinator_RespectsWatermarkExclusivityAndStaleReclaim`, para que `w1` reivindique ambos os itens do segmento `1` (`tx 10`, `tx 20`) na ordem de `TxId` e `w2` reivindique exclusivamente o segmento `2` (`tx 25`)).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Transaction Recovery Models, Undo Chains, Read Views & Latch-Free Primitives)**:
+  - `Transactions/Pipeline`: `CommitGroupLeader.cs`, `DurabilityFsyncMetrics.cs`, `FlushTicketWaiter.cs`, `TransactionReceiptLedger.cs`, `WriteAheadBatchQueue.cs` + `CommitPipelineTests.cs`.
+  - `Transactions/Snapshots`: `ActiveTxSnapshotArray.cs`, `LowWatermarkTracker.cs`, `ReadViewWaterline.cs`, `RepeatableReadGuard.cs`, `StatementSnapshotFactory.cs` + `SnapshotReadsTests.cs`.
+  - `Transactions/Sync`: `DeadlockBackoffJitter.cs`, `EpochBasedReclaimer.cs`, `HazardPointerRegistry.cs`, `StripedLockTable.cs`, `TicketSpinLockCounter.cs` + `ConcurrencyUtilsTests.cs`.
+  - `Transactions/Undo`: `LongUndoChainCompactor.cs`, `PurgeWorkerCoordinator.cs`, `RollbackSegmentHeader.cs`, `UndoRecordBinaryCodec.cs`, `UndoSegmentPageAllocator.cs` + `UndoManagementTests.cs`.
+- **Contagens exatas ao final do B38**:
+  - Produção: `647` arquivos, `198833` SLOC
+  - Testes: `137` arquivos, `29291` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `786` arquivos próprios, `228402` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `999` passados, `0` falhas, `0` ignorados (`999` total)
+
+
+## Lote 39 (`B39` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `1025/1025` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `src/Strata.Core/Storage/Snapshots/IncrementalPagePatcher.cs` (qualificado `Buffer.BlockCopy` para `System.Buffer.BlockCopy` na linha 244 para eliminar `CS0234` por conflito com o namespace `Strata.Core.Buffer`) e em `tests/Strata.Core.Tests/Storage/Quota/DiskQuotaAndStatsTests.cs` (em `PageAllocationHeatmap_TracksDensityHeatAndContiguousFreeExtents`, ajustadas as asserções de `FindContiguousFreeExtent`: com páginas `0..8` e `15` alocadas, o trecho livre contínuo `9..14` tem 6 páginas iniciando em `9`, portanto `FindContiguousFreeExtent(5) == 9`, `FindContiguousFreeExtent(6) == 9` e `FindContiguousFreeExtent(7) == -1`).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Storage Diagnostics, Corruption Forensics, Backup Verify & Disk Layout)**:
+  - `Storage/Checksums`: `Crc32CastagnoliChecksum.cs`, `PageAlignmentValidator.cs`, `PageTornWriteDetector.cs`, `SparsePageSerializer.cs`, `XxHash64Verifier.cs` + `ChecksumsTests.cs`.
+  - `Storage/Extents`: `BitmapExtentAllocator.cs`, `DirectIoBufferAligner.cs`, `ExtentDirectoryManager.cs`, `ReadAheadPrefetchPlanner.cs`, `TempSpillFileManager.cs` + `ExtentsTests.cs`.
+  - `Storage/Forensics`: `ChecksumMismatchLocator.cs`, `CorruptSlotScanner.cs`, `HeaderBackupComparator.cs`, `OrphanPageFinder.cs`, `PageLinkChainRepairer.cs` + `ForensicsTests.cs`.
+  - `Storage/Snapshots`: `BackupCatalogRetention.cs`, `CopyOnWritePageOverlay.cs`, `DeltaBackupDiffer.cs`, `IncrementalPagePatcher.cs`, `PointInTimeVerifyHarness.cs` + `SnapshotRestoreTests.cs`.
+- **Contagens exatas ao final do B39**:
+  - Produção: `667` arquivos, `204034` SLOC
+  - Testes: `141` arquivos, `30030` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `810` arquivos próprios, `234342` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `1025` passados, `0` falhas, `0` ignorados (`1025` total)
+
+
+## Lote 40 (`B40` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `1058/1058` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `tests/Strata.Core.Tests/Execution/Exchange/ParallelExchangeTests.cs` (em `AdaptiveMorselBalancer_AdaptsSizeTapersTailAndPicksStealDonor`, ajustadas as asserções de `donor` e `StealDonations` para o worker `2`, pois sem amostra de vazão ele usa taxa padrão `1.0` e obtém escore `2 / 1.0 = 2.0 > 5 / 5.0 = 1.0`) e em `tests/Strata.Core.Tests/Execution/JoinStrategies/JoinStrategiesTests.cs` (em `BroadcastSmallTableJoin_InnerAndOuterPartitions_ProducesExpectedRowsAndStats`, ajustada a contagem esperada de `results` de `5` para `6` com a asserção `NULL:-1|NULL:99`, pois `EmitUnmatchedBuild: true` com `MatchNullKeys: false` emite também a linha não casada de chave nula do lado de build).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Full Query Execution Runtime: Pipelined Joins, Parallel Aggs, Spills & Exchanges)**:
+  - `Execution/Exchange`: `AdaptiveMorselBalancer.cs`, `BroadcastExchangeEmitter.cs`, `GatherOrderPreservingMerge.cs`, `HashPartitionExchange.cs`, `RoundRobinMorselSplitter.cs` + `ParallelExchangeTests.cs`.
+  - `Execution/JoinStrategies`: `AsymmetricHashJoinDriver.cs`, `BroadcastSmallTableJoin.cs`, `HashSemiJoinDeduplicator.cs`, `OuterJoinNullPadder.cs`, `ZigZagMergeIndexJoin.cs` + `JoinStrategiesTests.cs`.
+  - `Execution/Pipeline`: `BackpressureTokenBucket.cs`, `ExecutionTraceSink.cs`, `OperatorDependencyScheduler.cs`, `PipelineTaskGraph.cs`, `VectorChunkMaterializer.cs` + `StreamingPipelineTests.cs`.
+  - `Execution/Spill`: `ExternalHashSpillPartitioner.cs`, `MemoryBudgetSpillTrigger.cs`, `ReclaimableOperatorBase.cs`, `SortRunSpillWriter.cs`, `SpillTempDirectoryPool.cs` + `SpillOperatorsTests.cs`.
+- **Contagens exatas ao final do B40**:
+  - Produção: `687` arquivos, `209739` SLOC
+  - Testes: `145` arquivos, `30846` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `834` arquivos próprios, `240863` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `1058` passados, `0` falhas, `0` ignorados (`1058` total)
+
+
+
+## Lote 41 (`B41` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `1094/1094` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correções aplicadas em `src/Strata.Core/Index/Advisors/KeySelectivityScorer.cs` (`equalityOrderMultiplier` ajustado de `0.72` para `0.45` quando há predicado de faixa antes de coluna de igualdade), em `src/Strata.Core/Index/Advisors/IndexWriteOverheadEstimator.cs` (limiares de `amplification` em `ClassifySeverity` ajustados para `2.3`/`3.0`/`4.5` para que índices estreitos de baixo volume classifiquem como `Low`), em `src/Strata.Core/Index/Cursors/ReverseIndexIterator.cs` (removido `AdvanceToPreviousPage()` antecipado em `TryMovePrev` para que detecção de ciclo ocorra apenas ao avançar além da última entrada válida), em `tests/Strata.Core.Tests/Index/BulkLoad/BulkLoadingTests.cs` (`5` runs incluindo `(10, 1)` e `4` inversões para a sequência de 11 elementos) e em `tests/Strata.Core.Tests/Index/Maintenance/BTreeMaintenanceTests.cs` (`RejectedDueToCapacity` ajustado de `1` para `2`, pois `MergeLeaves` reexecuta `EvaluateLeafMerge`).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Index Maintenance, Online Split/Merge, Bulk Loaders & Multi-Column Cursors)**:
+  - `Index/Advisors`: `IndexWriteOverheadEstimator.cs`, `KeySelectivityScorer.cs`, `MissingIndexRecommender.cs`, `RedundantIndexDetector.cs`, `WorkloadIndexTuner.cs` + `IndexAdvisorsTests.cs`.
+  - `Index/BulkLoad`: `BottomUpBTreeLoader.cs`, `BulkIndexProgressTracker.cs`, `FillFactorPagePacker.cs`, `ParallelSortMergeLoader.cs`, `PresortedRunValidator.cs` + `BulkLoadingTests.cs`.
+  - `Index/Cursors`: `CompositeBoundCursor.cs`, `CoveringIndexProjection.cs`, `IndexOnlyVisibilityCheck.cs`, `ReverseIndexIterator.cs`, `SkipScanDistinctCursor.cs` + `MultiKeyCursorsTests.cs`.
+  - `Index/Maintenance`: `BPlusTreeDeletionEngine.cs`, `BPlusTreeUnderflowMerger.cs`, `DeadKeyTombstoneSweeper.cs`, `HeightBalancerValidator.cs`, `LeafRedistributionHelper.cs` + `BTreeMaintenanceTests.cs`.
+- **Contagens exatas ao final do B41**:
+  - Produção: `707` arquivos, `214835` SLOC
+  - Testes: `149` arquivos, `31613` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `858` arquivos próprios, `246726` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `1094` passados, `0` falhas, `0` ignorados (`1094` total)
+
+
+## Lote 42 (`B42` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `1127/1127` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Correção aplicada em `tests/Strata.Core.Tests/Optimizer/Stats/AdvancedStatsTests.cs` (em `MostCommonValuesList_ThresholdMergeAndValidationErrors`, ajustada a expectativa de `merged.Entries[0]` de `("a", 60)` para `("b", 70)`, pois após a fusão `b = 30 + 40 = 70` supera `a = 50 + 10 = 60` e `d = 50`).
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Enterprise Cost-Based Optimizer: Multi-Column Stats, MCVs, Rules & Plan Verification)**:
+  - `Optimizer/Feedback`: `JoinMethodForcePolicy.cs`, `MemoryGrantFeedbackLoop.cs`, `ParameterSensitivityAdvisor.cs`, `QueryHintOverrideApplier.cs`, `RuntimeRowCountFeedback.cs` + `HintAndFeedbackTests.cs`.
+  - `Optimizer/JoinEnum`: `ChainJoinCostModel.cs`, `ConnectedSubgraphIterator.cs`, `DpCcpGraphEnumerator.cs`, `QueryGraphHyperEdge.cs`, `StarSchemaJoinPlanner.cs` + `JoinEnumerationTests.cs`.
+  - `Optimizer/Stats`: `AutoAnalyzeTriggerPolicy.cs`, `CorrelationFactorEstimator.cs`, `EquiDepthHistogramBuilder.cs`, `MostCommonValuesList.cs`, `MultiColumnDependencyStat.cs` + `AdvancedStatsTests.cs`.
+  - `Optimizer/Verifiers`: `CardinalityErrorAuditor.cs`, `CostMonotonicityChecker.cs`, `OperatorSchemaValidator.cs`, `PlanEquivalenceProverLite.cs`, `PlanRegressionGate.cs` + `PlanVerifiersTests.cs`.
+- **Contagens exatas ao final do B42**:
+  - Produção: `727` arquivos, `220259` SLOC
+  - Testes: `153` arquivos, `32353` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `882` arquivos próprios, `252890` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `1127` passados, `0` falhas, `0` ignorados (`1127` total)
+
+
+## Lote 43 (`B43` — Concluído)
+- **Status**: Concluído e verificado (`0` errors, `0` warnings, `1158/1158` testes aprovados, `auditar_codigo.py` aprovado com `0` duplicatas, `0` arquivos abaixo de `101` SLOC e `0` sem classificação). Nenhuma correção foi necessária; build, testes e auditoria passaram de primeira.
+- **Escopo entregue (24 arquivos: 20 produção + 4 suítes de testes — Multi-Tenant Workloads, Resource Pools, Rate Limiters & Sandbox Controls)**:
+  - `Tenancy/Governance`: `CartesianJoinBlocker.cs`, `MaxScanRowLimiter.cs`, `QueryComplexityBudget.cs`, `SafeModeReadOnlySwitch.cs`, `UnindexedFilterGuard.cs` + `GovernanceRulesTests.cs`.
+  - `Tenancy/Isolation`: `CrossTenantAccessBarrier.cs`, `PerTenantQuotaEnforcer.cs`, `TenantCatalogNamespace.cs`, `TenantMetricAttribution.cs`, `TenantSnapshotExporter.cs` + `TenantIsolationTests.cs`.
+  - `Tenancy/Resources`: `ConnectionPoolGovernor.cs`, `CpuShareScheduler.cs`, `IoBandwidthShaper.cs`, `TempDiskQuotaGuard.cs`, `WorkloadClassifierRule.cs` + `ResourcePoolsTests.cs`.
+  - `Tenancy/Telemetry`: `PeriodUsageAggregator.cs`, `QueryChargebackLedger.cs`, `ResourceSaturationAlert.cs`, `TenantWaitEventCounter.cs`, `TopConsumerRanker.cs` + `DiagnosticsPortalTests.cs`.
+- **Contagens exatas ao final do B43**:
+  - Produção: `747` arquivos, `225506` SLOC
+  - Testes: `157` arquivos, `33061` SLOC
+  - Scripts: `2` arquivos, `278` SLOC
+  - Total: `906` arquivos próprios, `258845` SLOC
+  - Suíte de testes (`dotnet test --no-build`): `1158` passados, `0` falhas, `0` ignorados (`1158` total)
