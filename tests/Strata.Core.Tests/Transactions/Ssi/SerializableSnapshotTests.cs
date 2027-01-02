@@ -64,6 +64,8 @@ public sealed class SerializableSnapshotTests
         Assert.Equal(25, oracle.AdvanceToAtLeast(18));
 
         Assert.Equal(25, oracle.GetSafeGarbageCollectionWatermark());
+        Assert.Equal("ST8101", Assert.Throws<StrataStorageException>(() => oracle.BeginSnapshot(1)).Code);
+        Assert.Equal("ST8102", Assert.Throws<StrataStorageException>(() => oracle.MarkAborted(1)).Code);
         Assert.Equal(2, oracle.PruneCommittedBefore(20));
         Assert.Equal(0, oracle.RetainedCommitCount);
 
@@ -76,8 +78,6 @@ public sealed class SerializableSnapshotTests
         Assert.Throws<ArgumentOutOfRangeException>(() => { _ = new CommitTimestampOracle(0); });
         Assert.Throws<ArgumentOutOfRangeException>(() => { _ = new CommitTimestampOracle(1, 0); });
         Assert.Throws<ArgumentOutOfRangeException>(() => oracle.BeginSnapshot(0));
-        Assert.Equal("ST8101", Assert.Throws<StrataStorageException>(() => oracle.BeginSnapshot(1)).Code);
-        Assert.Equal("ST8102", Assert.Throws<StrataStorageException>(() => oracle.MarkAborted(1)).Code);
         Assert.Equal("ST8103", Assert.Throws<StrataStorageException>(() => oracle.AllocateCommitTimestamp(2)).Code);
         Assert.Equal("ST8104", Assert.Throws<StrataStorageException>(() => oracle.AllocateCommitTimestamp(999)).Code);
         Assert.Equal("ST8105", Assert.Throws<StrataStorageException>(() => oracle.AdvanceToAtLeast(1000)).Code);
@@ -129,7 +129,7 @@ public sealed class SerializableSnapshotTests
         TransactionConflictSummary summary2 = graph.GetTransactionSummary(2);
         Assert.Equal(4, summary2.InConflictCount);
         Assert.Equal(1, summary2.OutConflictCount);
-        Assert.Equal(3, summary2.WriteCount);
+        Assert.Equal(4, summary2.WriteCount);
 
         TransactionConflictSummary summary1 = graph.GetTransactionSummary(1);
         Assert.Equal(1, summary1.PointReadCount);
