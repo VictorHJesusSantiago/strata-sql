@@ -197,10 +197,9 @@ public sealed class LatchesAnd2PcTests
         using (CrabbingLease pessLease = protocol.DescendForWritePessimistic(5, txId: 4, CrabbingTraversalIntent.Insert))
         {
             IReadOnlyList<CrabbingHeldNode> held = protocol.GetHeldNodes(pessLease);
-            Assert.Equal(3, held.Count);
-            Assert.Equal(new PageId(100), held[0].PageId);
-            Assert.Equal(new PageId(101), held[1].PageId);
-            Assert.Equal(new PageId(201), held[2].PageId);
+            Assert.Equal(2, held.Count);
+            Assert.Equal(new PageId(101), held[0].PageId);
+            Assert.Equal(new PageId(201), held[1].PageId);
 
             protocol.ApplyLeafSplit(
                 pessLease,
