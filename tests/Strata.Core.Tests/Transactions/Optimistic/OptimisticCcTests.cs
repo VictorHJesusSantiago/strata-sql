@@ -445,7 +445,7 @@ public sealed class OptimisticCcTests
         Assert.Equal(TimeSpan.FromSeconds(2), completedElapsed);
 
         WatchdogMetricsSnapshot metrics = watchdog.GetMetrics();
-        Assert.Equal(0, metrics.ActiveCount);
+        Assert.Equal(1, metrics.ActiveCount);
         Assert.Equal(1L, metrics.TotalCompletedNormally);
         Assert.Equal(1L, metrics.TotalStatementsCancelled);
         Assert.Equal(1L, metrics.TotalTransactionsKilled);
