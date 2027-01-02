@@ -354,13 +354,12 @@ public sealed class DeadlockVictimSelector
             }
 
             HashSet<long> sccNodes = new(scc);
-            List<long>? shortest = FindShortestCycleInScc(scc, sccNodes, graph);
-            if (shortest is not null)
+            foreach (List<long> cycle in FindShortestCyclesInScc(scc, sccNodes, graph))
             {
-                string key = CanonicalCycleKey(shortest);
+                string key = CanonicalCycleKey(cycle);
                 if (seenCanonical.Add(key))
                 {
-                    cycles.Add(shortest);
+                    cycles.Add(cycle);
                 }
             }
         }
@@ -487,6 +486,62 @@ public sealed class DeadlockVictimSelector
             }
         }
         return best;
+    }
+
+    private static List<List<long>> FindShortestCyclesInScc(
+        List<long> scc,
+        HashSet<long> sccNodes,
+        Dictionary<long, Dictionary<long, string>> graph)
+    {
+        List<List<long>> found = new();
+        foreach (long start in scc)
+        {
+            if (!graph.TryGetValue(start, out Dictionary<long, string>? startEdges))
+            {
+                continue;
+            }
+            if (startEdges.ContainsKey(start))
+            {
+                found.Add(new List<long> { start, start });
+                continue;
+            }
+
+            Queue<long> queue = new();
+            Dictionary<long, long> parent = new();
+            HashSet<long> visited = new();
+            foreach (long firstStep in startEdges.Keys.OrderBy(static k => k))
+            {
+                if (sccNodes.Contains(firstStep) && visited.Add(firstStep))
+                {
+                    parent[firstStep] = start;
+                    queue.Enqueue(firstStep);
+                }
+            }
+
+            while (queue.Count > 0)
+            {
+                long current = queue.Dequeue();
+                if (!graph.TryGetValue(current, out Dictionary<long, string>? nextMap))
+                {
+                    continue;
+                }
+                foreach (long next in nextMap.Keys.OrderBy(static k => k))
+                {
+                    if (next == start)
+                    {
+                        found.Add(ReconstructCycle(start, current, parent));
+                        queue.Clear();
+                        break;
+                    }
+                    if (sccNodes.Contains(next) && visited.Add(next))
+                    {
+                        parent[next] = current;
+                        queue.Enqueue(next);
+                    }
+                }
+            }
+        }
+        return found;
     }
 
     private static List<long> ReconstructCycle(long start, long tail, Dictionary<long, long> parent)
