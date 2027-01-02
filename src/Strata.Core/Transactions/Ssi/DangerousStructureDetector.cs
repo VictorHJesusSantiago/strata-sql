@@ -398,6 +398,14 @@ public sealed class DangerousStructureDetector
                 }
 
                 bool isTwoCycle = t3 == candidateTxId;
+                if (isTwoCycle && matches.ContainsKey(new TripleKey(t3, pivotT2, candidateTxId)))
+                {
+                    continue;
+                }
+                if (isTwoCycle && matches.ContainsKey(new TripleKey(pivotT2, candidateTxId, pivotT2)))
+                {
+                    continue;
+                }
                 bool triggered = Policy == SsiDetectionPolicy.StrictCahillPivot
                     || isTwoCycle
                     || (t3Info.Status == SsiTransactionStatus.Committed
