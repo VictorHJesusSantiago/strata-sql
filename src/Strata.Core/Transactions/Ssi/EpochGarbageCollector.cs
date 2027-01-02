@@ -137,7 +137,7 @@ public sealed class EpochGarbageCollector
                     "ST8141",
                     $"Transaction {txId} is already marked committed in EpochGarbageCollector.");
             }
-            if (!_activeStartTimestamps.Remove(txId, out long startTs))
+            if (!_activeStartTimestamps.TryGetValue(txId, out long startTs))
             {
                 throw new StrataStorageException(
                     "ST8142",
@@ -149,6 +149,7 @@ public sealed class EpochGarbageCollector
                     "ST8143",
                     $"Commit timestamp {commitTimestamp} cannot precede start timestamp {startTs} for transaction {txId}.");
             }
+            _activeStartTimestamps.Remove(txId);
 
             _retainedCommitted[txId] = new RetainedCommitInfo(startTs, commitTimestamp);
             if (commitTimestamp > _maxObservedCommitTimestamp)
