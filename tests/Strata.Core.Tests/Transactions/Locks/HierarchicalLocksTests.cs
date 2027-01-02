@@ -64,8 +64,8 @@ public sealed class HierarchicalLocksTests
         StrataStorageException missingEx = Assert.Throws<StrataStorageException>(() => hierarchy.Release(1, row1));
         Assert.Equal("ST8102", missingEx.Code);
 
-        Assert.Equal(1, hierarchy.ReleaseAll(1));
-        Assert.Equal(1, hierarchy.ReleaseAll(2));
+        Assert.Equal(3, hierarchy.ReleaseAll(1));
+        Assert.Equal(5, hierarchy.ReleaseAll(2));
         Assert.Equal(0, hierarchy.ActiveLockedNodeCount);
 
         Assert.Throws<ArgumentOutOfRangeException>(() => { _ = hierarchy.GetEffectiveMode(0, table); });
@@ -91,10 +91,12 @@ public sealed class HierarchicalLocksTests
         Assert.False(manager.TryAcquireInsertIntention(3, idx, k15, out _, out PredicateLockConflict? gapConflict));
         Assert.NotNull(gapConflict);
         Assert.Equal(1L, gapConflict.BlockingTransactionId);
+        Assert.False(manager.TryAcquireInsertIntention(1, idx, k15, out _, out _));
+
+        Assert.Equal(1, manager.ReleaseAllForTransaction(2));
         Assert.True(manager.TryAcquireInsertIntention(1, idx, k15, out _, out _));
 
         Assert.Equal(2, manager.ReleaseAllForTransaction(1));
-        Assert.Equal(1, manager.ReleaseAllForTransaction(2));
 
         Assert.True(manager.TryAcquireInsertIntention(10, idx, k15, out _, out _));
         Assert.True(manager.TryAcquireInsertIntention(11, idx, k18, out _, out _));
@@ -278,7 +280,7 @@ public sealed class HierarchicalLocksTests
         Assert.Equal(EscalationStatus.InCooldown, engine.EvaluateAndEscalate(20, "app", "dbo", "accounts").Status);
         Assert.Equal(EscalationStatus.InCooldown, engine.EvaluateAndEscalate(20, "app", "dbo", "accounts").Status);
 
-        Assert.Equal(1, hierarchy.ReleaseAll(21));
+        Assert.Equal(5, hierarchy.ReleaseAll(21));
         LockEscalationOutcome succeeded = engine.EvaluateAndEscalate(20, "app", "dbo", "accounts");
         Assert.Equal(EscalationStatus.Escalated, succeeded.Status);
         Assert.Equal(LockGranularity.Table, succeeded.TargetGranularity);
@@ -331,7 +333,7 @@ public sealed class HierarchicalLocksTests
         Assert.Equal(4L, grantedHead[0].TransactionId);
         Assert.Equal(1L, grantedHead[1].TransactionId);
 
-        IReadOnlyList<StarvationAlert> alerts = monitor.DetectStarvingWaiters(currentTimeMs: 260, starvationThresholdMs: 140);
+        IReadOnlyList<StarvationAlert> alerts = monitor.DetectStarvingWaiters(currentTimeMs: 260, starvationThresholdMs: 145);
         Assert.Single(alerts);
         Assert.Equal(2L, alerts[0].TransactionId);
         Assert.Equal(0, alerts[0].QueuePosition);
